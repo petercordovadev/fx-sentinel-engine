@@ -45,20 +45,15 @@ function defaultSleep(ms, signal) {
   }
 
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => {
-      signal?.removeEventListener('abort', onAbort);
-      resolve();
-    }, ms);
-
-    // No bloquea la salida del proceso si ya no hay otro trabajo pendiente
-    if (typeof timer.unref === 'function') {
-      timer.unref();
-    }
-
     const onAbort = () => {
       clearTimeout(timer);
       reject(signal?.reason ?? new Error('Operación abortada durante backoff.'));
     };
+
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
 
     signal?.addEventListener('abort', onAbort, { once: true });
   });
