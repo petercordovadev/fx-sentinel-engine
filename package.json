@@ -1,0 +1,38 @@
+{
+  "name": "fx-sentinel-engine",
+  "version": "1.0.0",
+  "description": "Enterprise-grade FX settlement, slippage protection, and LLM risk assessment engine built with Hexagonal Architecture in zero-dependency Node.js ESM.",
+  "type": "module",
+  "main": "./src/domain/index.js",
+  "bin": {
+    "fx-sentinel": "./bin/sentinel.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "cli": "node --env-file-if-exists=.env bin/sentinel.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "test:domain": "node --test \"tests/domain/**/*.test.js\"",
+    "test:application": "node --test \"tests/application/**/*.test.js\"",
+    "test:integration": "node --test \"tests/integration/**/*.test.js\"",
+    "test:watch": "node --test --watch \"tests/**/*.test.js\"",
+    "typecheck": "tsc --project jsconfig.json --noEmit"
+  },
+  "keywords": [
+    "hexagonal-architecture",
+    "fintech",
+    "fx-slippage",
+    "ddd",
+    "nodejs-esm",
+    "jsdoc-strict",
+    "resilience"
+  ],
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

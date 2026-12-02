@@ -1,0 +1,15 @@
+node_modules
+data
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.git
+.gitignore
+coverage
+*.log

@@ -1,0 +1,41 @@
+services:
+  fx-sentinel-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fx-sentinel-engine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORT:-3100}:3100"
+    environment:
+      NODE_ENV: production
+      HOST: "0.0.0.0"
+      PORT: "3100"
+      WEBHOOK_HMAC_SECRET: "${WEBHOOK_HMAC_SECRET:?WEBHOOK_HMAC_SECRET is required in production}"
+      API_AUTH_TOKEN: "${API_AUTH_TOKEN:?API_AUTH_TOKEN is required in production}"
+      STORAGE_DRIVER: "${STORAGE_DRIVER:-sqlite}"
+      DB_PATH: "/app/data/fx-sentinel.db"
+      JSON_FALLBACK_PATH: "/app/data/fx-sentinel.json"
+      MAX_SLIPPAGE_BPS: "${MAX_SLIPPAGE_BPS:-50}"
+      AUTO_HEDGE_BPS: "${AUTO_HEDGE_BPS:-20}"
+      WORKER_CONCURRENCY: "${WORKER_CONCURRENCY:-5}"
+      LLM_PROVIDER: "${LLM_PROVIDER:-simulated}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      FX_API_URL: "${FX_API_URL:-}"
+      ALLOW_HEURISTIC_FALLBACK: "${ALLOW_HEURISTIC_FALLBACK:-true}"
+      LOG_LEVEL: "${LOG_LEVEL:-info}"
+    volumes:
+      - sentinel_data:/app/data
+    stop_grace_period: 15s
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  sentinel_data:
+    driver: local
